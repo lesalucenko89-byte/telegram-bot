@@ -1188,8 +1188,16 @@ async def main():
     # Инициализируем базу данных
     init_db()
 
-    print("🤖 Бот запускается...")
+    # Явный вывод для Railway
+    import sys
+    sys.stdout.flush()
+    sys.stderr.flush()
+    
+    print("=" * 60)
+    print("🤖 БОТ ЗАПУСКАЕТСЯ...")
+    print("=" * 60)
     print(f"📱 Используйте команду /start в Telegram")
+    sys.stdout.flush()
     
     # Пытаемся получить информацию о боте с обработкой ошибок
     try:
@@ -1261,5 +1269,17 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        print("🚀 Запуск бота...")
+        import sys
+        sys.stdout.flush()
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n⚠️ Бот остановлен пользователем")
+    except Exception as e:
+        print(f"\n❌ КРИТИЧЕСКАЯ ОШИБКА: {e}")
+        import traceback
+        traceback.print_exc()
+        import sys
+        sys.exit(1)
 
