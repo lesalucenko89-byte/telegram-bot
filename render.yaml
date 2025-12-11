@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: telegram-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        value: 8434619215:AAEQG1MdCKv2ttDZNWYkeP83RPXWyBbyO-c
+      - key: PYTHON_VERSION
+        value: 3.11
+
